@@ -70,7 +70,8 @@ var result = people.BuildQuery<Person>(myFilter).ToList();
 ### Usage Example 2:
 ```csharp
 //Note this example, while trivial, shows how the predicate can be re-used. 
-//When appropriate, the performance gain of re-using the predicate vs rebuilding is substantial.
+//When appropriate, the performance gain of re-using the 
+//predicate vs rebuilding is substantial.
 
 var predicate = myFilter.BuildPredicate<Person>(
                        new BuildExpressionOptions() { ParseDatesAsUtc = true });
@@ -84,7 +85,9 @@ for (var x = 0; x < 100; x++)
 //Indexed class example
 var result = new List<IndexedClass> {new IndexedClass()}.AsQueryable()
               .BuildQuery(indexFilter, 
-              new BuildExpressionOptions() {UseIndexedProperty = true, IndexedPropertyName = "Item"});
+              new BuildExpressionOptions() {
+                                   UseIndexedProperty = true, 
+                                   IndexedPropertyName = "Item"});
 ```
 
 ### Advanced Options:
