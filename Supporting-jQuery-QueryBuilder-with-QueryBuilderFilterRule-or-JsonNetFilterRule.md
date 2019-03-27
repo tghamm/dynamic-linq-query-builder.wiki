@@ -3,7 +3,9 @@ In the latest version of `dynamic-linq-query-builder` there are two ways to supp
 ## The Issue:
 The "problem" is that the `value` assigned to a rule by `jQuery-Querybuilder` can be either a `string` or an `array`.  When pushing those rules to the server, this creates problems depending on the serialization/deserialization library you use, as most libraries handle this case differently.
 
-Below are two options for supporting `jQuery-Querybuilder` along with their descriptions and limitations..
+Previous versions of this library recommended using the now obsolete `FilterRule`, and using some client-side javascript to convert the `array` `value` entries produced by `jQuery-Querybuilder` to a comma-delimited single string.  This can technically cause issues if one of the valid values has a comma in it.
+
+Below are two new options for supporting `jQuery-Querybuilder` without the possibility of a comma bug along with their descriptions and limitations.
 
 ## Option 1:
 Use the serialization library of your choice, or the default serialization library `JavascriptSerializer` along with the `QueryBuilderFilterRule` object on the `c#` side, along with the following client-side code to normalize all `value` entries in the `jQuery-Querybuilder` `getRules` call to arrays.  See the Sample project for this implementation.
