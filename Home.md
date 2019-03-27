@@ -19,12 +19,12 @@ var people = new List<People>() {
                      new Person() { FirstName = "John", LastName = "Doe" }, 
                      new Person() { FirstName = "Jane", LastName = "Doe" }};
 
-var myFilter = new FilterRule()
+var myFilter = new QueryBuilderFilterRule()
             {
                 Condition = "and",
-                Rules = new List<FilterRule>()
+                Rules = new List<QueryBuilderFilterRule>()
                 {
-                    new FilterRule()
+                    new QueryBuilderFilterRule()
                     {
                         Condition = "and",
                         Field = "FirstName",
@@ -32,7 +32,7 @@ var myFilter = new FilterRule()
                         Input = "NA",
                         Operator = "equal",
                         Type = "string",
-                        Value = "jane"
+                        Value = new [] { "jane" }
                     }
                 }
             };
@@ -49,7 +49,7 @@ private class IndexedClass
             }
         }
 //Indexed filter
-var indexFilter = new FilterRule
+var indexFilter = new QueryBuilderFilterRule
             {
                 Condition = "and",
                 Field = "ContentTypeId",
@@ -57,7 +57,7 @@ var indexFilter = new FilterRule
                 Input = "NA",
                 Operator = "equal",
                 Type = "integer",
-                Value = "2"
+                Value = new [] { "2" }
             };
 ```
 
