@@ -38,3 +38,6 @@ var convertSingleValuesToArray = function (obj) {
 
 ## Option 2:
 Use the `JsonNetFilterRule` along with `JSON.Net` as your serializer/deserializer.  `JSON.Net` is capable of negotiating and boxing/unboxing the `value` created by `jQuery-Querybuilder` as either a `string` or an `array` on-demand, with no client-side modifications to the rules before being sent server-side.  If you use `JSON.Net` as your serializer/deserializer, then this may be the optimal solution for you.  That said, if you use the default `JavascriptSerializer`, or a library like `Jil` to handle serialization/deserialization, the `value` object will not be handled properly and will cause queries to fail.
+
+## Option 3:
+Use the `SystemTextJsonFilterRule` class along with `System.Text.Json` and the `Castle.DynamicLinqQueryBuilder.SystemTextJson` NuGet packages.  If you are using the `System.Text.Json` for your serialization, this should suit your needs, but is not included by default because it has a hard dependency on `System.Text.Json`, while the main package has no external dependencies.
